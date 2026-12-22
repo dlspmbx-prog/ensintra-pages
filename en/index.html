@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0a101b">
+    <script>
+      // Resolve the saved preference before the first paint.
+      let preference;
+      try { preference = localStorage.getItem('ensintra-theme'); } catch {}
+      document.documentElement.dataset.theme = preference === 'light' || preference === 'dark'
+        ? preference : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    </script>
     <meta name="description" content="Explore how Ensintra uses aerodynamic torque, gravity-gradient torque and solar radiation pressure to unload spacecraft angular momentum without propellant.">
     <title>Ensintra | Propellant-free spacecraft momentum unloading</title>
     <link rel="icon" type="image/png" href="../assets/___1-DGo6jAr4.png">
@@ -11,8 +18,8 @@
     <link rel="alternate" hreflang="en" href="https://ensintra.space/en/">
     <link rel="alternate" hreflang="x-default" href="https://ensintra.space/">
     <link rel="canonical" href="https://ensintra.space/en/">
-    <script type="module" crossorigin src="../assets/main-BlSuXJzk.js"></script>
-    <link rel="stylesheet" crossorigin href="../assets/main-4FefTC5l.css">
+    <script type="module" crossorigin src="../assets/main-BiJdaDLa.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/main-CDDdkJ4y.css">
   </head>
   <body id="top">
     <canvas class="site-moon" width="384" height="384" aria-hidden="true"></canvas>
