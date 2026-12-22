@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a101b">
+    <meta name="description" content="Explore how Ensintra uses aerodynamic torque, gravity-gradient torque and solar radiation pressure to unload spacecraft angular momentum without propellant.">
+    <title>Ensintra | Propellant-free spacecraft momentum unloading</title>
+    <link rel="icon" type="image/png" href="../assets/___1-DGo6jAr4.png">
+    <link rel="alternate" hreflang="ru" href="https://ensintra.space/">
+    <link rel="alternate" hreflang="en" href="https://ensintra.space/en/">
+    <link rel="alternate" hreflang="x-default" href="https://ensintra.space/">
+    <link rel="canonical" href="https://ensintra.space/en/">
+    <script type="module" crossorigin src="../assets/main-BlSuXJzk.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/main-4FefTC5l.css">
+  </head>
+  <body id="top">
+    <canvas class="site-moon" width="384" height="384" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Ensintra – back to top">
+          <span class="brand-mark"><img src="../assets/___1-DGo6jAr4.png" width="500" height="500" alt=""></span><span>Ensintra</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Site sections">
+          <a href="#problem">Challenge</a><a href="#existing">Limitations</a>
+          <div class="solutions-menu">
+            <button type="button" aria-expanded="false" aria-controls="solution-options">Solutions</button>
+            <div id="solution-options" hidden>
+              <div class="solution-row">
+                <a href="#aero">Solution 01 – Aerodynamics</a>
+                <button type="button" aria-expanded="false" aria-controls="aero-links" aria-label="Animation for solution 01">›</button>
+                <div class="animation-link" id="aero-links" hidden><a href="#vleo-animation">Animation</a></div>
+              </div>
+              <div class="solution-row">
+                <a href="#gravity">Solution 02 – Gravity</a>
+                <button type="button" aria-expanded="false" aria-controls="gravity-links" aria-label="Animation for solution 02">›</button>
+                <div class="animation-link" id="gravity-links" hidden><a href="#gravity-animation">Animation</a></div>
+              </div>
+              <div class="solution-row"><a href="#solar">Solution 03 – Solar radiation pressure</a></div>
+            </div>
+          </div>
+          <a href="#device">Device</a><a href="#benefits">Benefits</a><a href="#applications">Applications</a><a href="#patents">Patents</a><a href="#contacts">Contact</a>
+        </nav>
+        <div class="language" role="group" aria-label="Language">
+          <a href="../" hreflang="ru" lang="ru" aria-label="Русский">RU</a>
+          <span aria-current="true">EN</span>
+        </div>
+        <details class="mobile-nav">
+          <summary>Menu</summary>
+          <nav aria-label="Site sections">
+            <a href="#problem">Challenge</a><a href="#existing">Limitations</a><a href="#aero">Solution 01 – Aerodynamics</a>
+              <a href="#gravity">Solution 02 – Gravity</a>
+              <a href="#solar">Solution 03 – Solar radiation pressure</a><a href="#device">Device</a><a href="#benefits">Benefits</a><a href="#applications">Applications</a><a href="#patents">Patents</a><a href="#contacts">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+<section class="hero screen" id="technology" aria-labelledby="hero-title">
+  <div class="shell hero-layout">
+    <div class="hero-logo"><img src="../assets/___1-DGo6jAr4.png" alt="Ensintra" width="500" height="500"></div>
+    <h1 id="hero-title">Ensintra technologies</h1>
+    <nav class="hero-links" aria-label="Technologies">
+      <a href="#aero">
+        <img class="pict" src="../assets/Frame_427318680-_rDB-T_J.svg" alt="">
+        <span>Three-axis aerodynamic unloading without movable control surfaces</span>
+        <span class="arrow" aria-hidden="true">↘</span>
+      </a>
+      <a href="#gravity">
+        <img class="pict" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20620%20620'%20fill='none'%20stroke='%23ffd033'%20stroke-width='10'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3ctitle%3eGravity-gradient%20unloading%3c/title%3e%3cg%20fill='%23ffd033'%20stroke='none'%3e%3cpath%20d='M190%2082C241%2074%20270%2074%20296%20144Q296%20150%20288%20140C265%20118%20231%20153%20207%20110ZM428%2082C378%2074%20348%2074%20323%20144Q323%20150%20331%20140C353%20118%20386%20153%20410%20110Z'/%3e%3cpath%20d='M307%20170Q304%20133%20312%20109L325%20114Q313%20139%20315%20170Z'/%3e%3c/g%3e%3cpath%20d='M219%2095Q256%20103%20275%20123M399%2095Q362%20103%20344%20123'%20stroke='%230e1928'%20stroke-width='4'/%3e%3cpath%20d='M310%20173C233%20127%20185%20183%20198%20249C209%20308%20251%20360%20305%20332Q310%20329%20315%20332C369%20360%20411%20308%20422%20249C435%20183%20387%20127%20310%20173Z'/%3e%3cpath%20d='M253%20374V501m-14-23%2014%2023%2014-23M309%20365V599m-14-23%2014%2023%2014-23M363%20374V522m-14-23%2014%2023%2014-23'%20stroke-width='9'/%3e%3c/svg%3e" alt="">
+        <span>Three-axis momentum unloading using gravity-gradient torque</span>
+        <span class="arrow" aria-hidden="true">↘</span>
+      </a>
+      <a href="#solar">
+        <img class="pict" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%2090'%20fill='none'%20stroke='%23ffc21a'%20stroke-width='3.6'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3ctitle%3eSun%20with%20parallel%20rays%3c/title%3e%3ccircle%20cx='112'%20cy='45'%20r='19'%20fill='%23ffc21a'/%3e%3cpath%20d='M112%2014v5m0%2052v5M86%2045h-5m62%200h-5M90%2023l4%204m36%2036%204%204m0-44-4%204M94%2063l-4%204'/%3e%3cpath%20d='M75%2025H13m9-7-9%207%209%207M67%2045H5m9-7-9%207%209%207M75%2065H13m9-7-9%207%209%207'/%3e%3c/svg%3e" alt="Sun with parallel rays of light">
+        <span>Three-axis momentum unloading using solar radiation pressure</span>
+        <span class="arrow" aria-hidden="true">↘</span>
+      </a>
+    </nav>
+    <article class="origin-card" aria-label="The name Ensintra">
+      <div class="hero-logo"><img src="../assets/___1-DGo6jAr4.png" alt="Ensintra" width="500" height="500"></div>
+      <div>
+        <p>Ensintra helps spacecraft unload angular momentum about all three axes without using propellant.</p>
+        <p>Our name combines two Latin words, <i>ens</i> (a thing or entity) and <i>intra</i> (within). It reflects the idea of a system that draws on its own internal resources.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="chapter screen" id="problem" aria-labelledby="problem-title">
+  <div class="shell">
+    <h2 id="problem-title">Why reaction wheels and control moment gyroscopes need unloading</h2>
+    <p class="chapter-lead">How spacecraft attitude control systems accumulate angular momentum</p>
+    <div class="problem-flow">
+    <article>
+      <svg class="pict" viewBox="0 0 620 620" aria-hidden="true">
+        <defs>
+          <clipPath id="satellite-body"><path d="M0 0H620V620H0V326H141L185 154H0Z"/></clipPath>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".8" stop-color="#000"/><stop offset="1" stop-color="#52202e"/>
+          </linearGradient>
+        </defs>
+        <image href="../assets/Pngtreespace_technol.png-C54FWYNp.webp" width="620" height="620" clip-path="url(#satellite-body)"/>
+        <path d="M190 162C156 166 117 286 148 322L158 319L197 166Z" fill="#c2c9e1"/>
+        <path d="M138 293Q150 298 169 300L164 322Q154 322 148 320Q140 314 138 293" fill="#dacdde"/>
+        <path d="M204 167Q195 163 190 162C156 166 117 286 148 322Q157 324 167 325" stroke="url(#rim)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <p>A spacecraft’s attitude control system keeps it stable and points it in the desired direction.</p>
+    </article>
+    <article>
+      <img class="pict" src="../assets/Frame_427318679-C6JhXRue.svg" alt="">
+      <p>Most attitude control systems use electromechanical actuators that store angular momentum. These include reaction wheels and control moment gyroscopes (CMGs).</p>
+    </article>
+    <article>
+      <img class="pict" src="data:image/webp;base64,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" alt="">
+      <p>As the actuators counter external disturbance torques, they accumulate angular momentum. Eventually they reach saturation and can no longer store additional momentum in the required direction.</p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="chapter screen" id="existing" aria-labelledby="existing-title">
+  <div class="shell">
+    <div class="comparison-heading">
+      <h2 id="existing-title">Limits of existing methods and how Ensintra addresses them</h2>
+    </div>
+    <div class="comparison">
+      <article class="limitation">
+        <img class="pict" src="../assets/Frame_427318680-_rDB-T_J.svg" alt="">
+        <h3 id="flow-title">Aerodynamic unloading</h3>
+        <p>Conventional systems cannot unload momentum about the axis aligned with the incoming airflow without an additional active system or a device that generates torque about that axis.</p>
+        <button class="info-button" type="button" aria-controls="flow-more" aria-haspopup="dialog" aria-describedby="flow-title">Learn more</button>
+        <div class="answer">
+          <h4>How Ensintra addresses this</h4>
+          <p>Ensintra unloads momentum about the longitudinal axis (roll) without movable aerodynamic control surfaces. This makes aerodynamic unloading possible about all three axes.</p>
+        </div>
+        <div class="use">
+          <h4>Applications</h4>
+          <a href="#aero">Satellites in very low Earth orbit <span aria-hidden="true">↘</span></a>
+        </div>
+      </article>
+      <article class="limitation">
+        <img class="pict" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20620%20620'%20fill='none'%20stroke='%23ffd033'%20stroke-width='10'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3ctitle%3eGravity-gradient%20unloading%3c/title%3e%3cg%20fill='%23ffd033'%20stroke='none'%3e%3cpath%20d='M190%2082C241%2074%20270%2074%20296%20144Q296%20150%20288%20140C265%20118%20231%20153%20207%20110ZM428%2082C378%2074%20348%2074%20323%20144Q323%20150%20331%20140C353%20118%20386%20153%20410%20110Z'/%3e%3cpath%20d='M307%20170Q304%20133%20312%20109L325%20114Q313%20139%20315%20170Z'/%3e%3c/g%3e%3cpath%20d='M219%2095Q256%20103%20275%20123M399%2095Q362%20103%20344%20123'%20stroke='%230e1928'%20stroke-width='4'/%3e%3cpath%20d='M310%20173C233%20127%20185%20183%20198%20249C209%20308%20251%20360%20305%20332Q310%20329%20315%20332C369%20360%20411%20308%20422%20249C435%20183%20387%20127%20310%20173Z'/%3e%3cpath%20d='M253%20374V501m-14-23%2014%2023%2014-23M309%20365V599m-14-23%2014%2023%2014-23M363%20374V522m-14-23%2014%2023%2014-23'%20stroke-width='9'/%3e%3c/svg%3e" alt="">
+        <h3 id="gravity-title">Gravity-gradient unloading</h3>
+        <p>Conventional gravity-gradient methods cannot unload momentum about the local vertical, the axis pointing toward Earth.</p>
+        <button class="info-button" type="button" aria-controls="gravity-more" aria-haspopup="dialog" aria-describedby="gravity-title">Learn more</button>
+        <div class="answer">
+          <h4>How Ensintra addresses this</h4>
+          <p>Ensintra extends the torque equilibrium attitude (TEA) method to the vertical axis (yaw), allowing gravity-gradient unloading about all three axes.</p>
+        </div>
+        <div class="use">
+          <h4>Applications</h4>
+          <a href="#gravity">Large and very large spacecraft <span aria-hidden="true">↘</span></a>
+        </div>
+      </article>
+      <article class="limitation">
+        <img class="pict" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20150%2090'%20fill='none'%20stroke='%23ffc21a'%20stroke-width='3.6'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3ctitle%3eSun%20with%20parallel%20rays%3c/title%3e%3ccircle%20cx='112'%20cy='45'%20r='19'%20fill='%23ffc21a'/%3e%3cpath%20d='M112%2014v5m0%2052v5M86%2045h-5m62%200h-5M90%2023l4%204m36%2036%204%204m0-44-4%204M94%2063l-4%204'/%3e%3cpath%20d='M75%2025H13m9-7-9%207%209%207M67%2045H5m9-7-9%207%209%207M75%2065H13m9-7-9%207%209%207'/%3e%3c/svg%3e" alt="Sun with parallel rays of light">
+        <h3 id="sun-title">Solar radiation pressure unloading</h3>
+        <p>On spacecraft whose solar arrays can rotate only about their longitudinal axes, conventional solar pressure control cannot effectively unload pitch momentum.</p>
+        <button class="info-button" type="button" aria-controls="sun-more" aria-haspopup="dialog" aria-describedby="sun-title">Learn more</button>
+        <div class="answer">
+          <h4>How Ensintra addresses this</h4>
+          <p>For spacecraft that use yaw steering in inclined orbits, Ensintra makes it possible to unload pitch momentum using solar radiation pressure. This extends the method to all three axes.</p>
+        </div>
+        <div class="use">
+          <h4>Applications</h4>
+          <a href="#solar">Spacecraft in inclined orbits <span aria-hidden="true">↘</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <dialog id="flow-more" aria-labelledby="flow-heading">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <h3 id="flow-heading">Aerodynamic unloading</h3>
+    <p>In very low Earth orbit (VLEO), conventional aerodynamic unloading requires movable control surfaces to generate torque about the longitudinal axis (roll) without using propellant. Controlling that torque is difficult because the density of the residual atmosphere can vary by factors of several or even orders of magnitude.</p>
+    <p>Atomic oxygen poses a further challenge in VLEO. It increases the risk of moving parts seizing and can shorten a satellite’s operating life.</p>
+    <p>Proposed alternatives for roll unloading include cold-gas thrusters and electric propulsion systems, such as ion or plasma thrusters, including main engines with thrust vector control. They add mass and complexity and can reduce reliability. Using finite reserves of cold gas, xenon or krypton for unloading also shortens the mission.</p>
+  </dialog>
+  <dialog id="gravity-more" aria-labelledby="gravity-heading">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <h3 id="gravity-heading">Gravity-gradient unloading</h3>
+    <p>Large space stations such as Skylab and the International Space Station (ISS) have used gravity-gradient torque to unload their control moment gyroscopes. The torque equilibrium attitude (TEA) method works well in pitch and roll, perpendicular to the local vertical. Gravity-gradient torque has no component along the vertical axis itself (yaw).</p>
+    <p>Space stations have therefore relied on thrusters to unload yaw momentum. This can consume tonnes of chemical propellant over a station’s operating life.</p>
+    <p>The ISS can use its own thrusters or those of a docked spacecraft. Coordinating these firings complicates CMG unloading. Vibrations can interrupt experiments and observations, and exhaust plumes can contaminate optics and solar arrays.</p>
+  </dialog>
+  <dialog id="sun-more" aria-labelledby="sun-heading">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <h3 id="sun-heading">Solar radiation pressure unloading</h3>
+    <p>Solar radiation pressure usually produces little or no torque about the pitch axis. Spacecraft designers place the center of mass on or close to this axis to minimize disturbance torques from sunlight.</p>
+    <p>The line of action of the solar radiation force passes through the center of pressure and very close to the center of mass. The resulting moment arm about the pitch axis is too short to generate a useful control torque.</p>
+    <p>Conventional systems therefore rely on thrusters for pitch unloading. Thrusters add complexity and mass, can reduce reliability and consume propellant that would otherwise be available for the mission.</p>
+  </dialog>
+
+</section>
+
+<section class="chapter screen method" id="aero" aria-labelledby="aero-name">
+  <div class="shell">
+    <button class="magnify" type="button" aria-label="Enlarge text and figures" title="Enlarge text and figures" aria-haspopup="dialog" aria-controls="reading">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="6.5"/><path d="M8.5 5.5v6m-3-3h6M13.5 13.5l4.5 4.5"/>
+      </svg>
+    </button>
+    <div class="solution-label">Solution 01</div>
+    <h2 id="aero-name">Propellant-free roll unloading in very low Earth orbit without movable aerodynamic control surfaces</h2>
+    <div class="method-reference">
+      <figure class="frames" aria-label="Aerodynamic unloading">
+        <button type="button" class="frame" aria-haspopup="dialog" aria-controls="drawing-view" aria-label="Enlarge figure 1">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iNDU0IiB2aWV3Qm94PSIwIDAgMzIwIDQ1NCI+CiAgPHRpdGxlPkFlcm9keW5hbWljIHVubG9hZGluZywgZmlndXJlIDE8L3RpdGxlPgogIDxzdHlsZT4KICAgIC5ib2R5LC53aW5nLC5saW5lLC5zZWEsLmdyaWR7c3Ryb2tlLWxpbmVqb2luOnJvdW5kO3N0cm9rZS1saW5lY2FwOnJvdW5kfQogICAgLmJvZHksLndpbmcsLmxpbmUsLnNlYXtzdHJva2U6I2M1ZDllYjtzdHJva2Utd2lkdGg6Mi44fQogICAgLmJvZHl7ZmlsbDojMTkyYjQwfS53aW5ne2ZpbGw6IzI4M2U1Nn0ubGluZSwuZ3JpZHtmaWxsOm5vbmV9CiAgICAuZ3JpZHtzdHJva2U6IzhiYWVjYTtzdHJva2Utd2lkdGg6Mn0uc2Vhe2ZpbGw6IzFmNDA1OX0KICAgIHRleHR7Zm9udDppdGFsaWMgNjAwIDMwcHggQXJpYWwsc2Fucy1zZXJpZjtzdHJva2U6IzE0MjQzNTtzdHJva2Utd2lkdGg6M3B4O3BhaW50LW9yZGVyOnN0cm9rZSBmaWxsO3N0cm9rZS1saW5lam9pbjpyb3VuZH0KICA8L3N0eWxlPgogIDxwYXRoIGNsYXNzPSJ3aW5nIiBkPSJNMTE0IDQzTDgyIDEySDMwVjE3OEwxMTQgMjYyWk0yMDYgNDNMMjM4IDEySDI5MFYxNzhMMjA2IDI2MloiLz4KICA8cGF0aCBjbGFzcz0iYm9keSIgZD0iTTExNCA0M0gyMDZWMzA5UTIwNiAzMTkgMTk5IDMyNkwxNzQgMzUxUTE2MCAzNjQgMTQ2IDM1MUwxMjEgMzI2UTExNCAzMTkgMTE0IDMwOVoiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzQgMTQwKSByb3RhdGUoMzgpIiBzdHJva2U9IiNmZmMwNzgiIHN0cm9rZS13aWR0aD0iMyI+PHJlY3QgeD0iLTE0IiB5PSItNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjNTIzZjMzIi8+PHBhdGggZD0iTTAtMTFWMTEiLz48L2c+CiAgPGcgZmlsbD0iIzkxZWVlMSI+PHBhdGggZD0iTTE2MCAxOTVMMTYwIDExOCIgc3Ryb2tlPSIjOTFlZWUxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy45Ii8+PHBhdGggZD0iTTE2MCAxMDZMMTY1LjM4IDEyMCAxNTQuNjIgMTIwWiIvPjwvZz4KICA8dGV4dCB4PSIxNzEiIHk9IjEyNiIgZmlsbD0iIzkxZWVlMSI+SDx0c3BhbiBkeT0iNiIgZm9udC1zaXplPSIyMSI+eDwvdHNwYW4+PC90ZXh0PgogIDxnIGZpbGw9IiM5MWVlZTEiPjxwYXRoIGQ9Ik0xNjAgMTk1TDEzMS40NSAyMTEuMSIgc3Ryb2tlPSIjOTFlZWUxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy45Ii8+PHBhdGggZD0iTTEyMSAyMTdMMTMwLjU1IDIwNS40MyAxMzUuODMgMjE0LjgxWiIvPjwvZz4KICA8dGV4dCB4PSIxMDgiIHk9IjI0NiIgZmlsbD0iIzkxZWVlMSI+SDx0c3BhbiBkeT0iNiIgZm9udC1zaXplPSIyMSI+eTwvdHNwYW4+PC90ZXh0PgogIDxnIGZpbGw9IiM5MWVlZTEiPjxwYXRoIGQ9Ik0xNjAgMTk1TDIwNiAxOTUiIHN0cm9rZT0iIzkxZWVlMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuOSIvPjxwYXRoIGQ9Ik0yMTggMTk1TDIwNCAyMDAuMzggMjA0IDE4OS42MloiLz48L2c+CiAgPHRleHQgeD0iMjI2IiB5PSIyMDEiIGZpbGw9IiM5MWVlZTEiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPno8L3RzcGFuPjwvdGV4dD4KICA8ZyBmaWxsPSIjZjBmN2ZmIj48cGF0aCBkPSJNMTYwIDIzM0wxNjAgMjY3IiBzdHJva2U9IiNmMGY3ZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjciLz48cGF0aCBkPSJNMTYwIDI4MEwxNTQuODkgMjY1IDE2NS4xMSAyNjVaIi8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMjMzIiByPSIyLjgiLz48L2c+CiAgPHRleHQgeD0iMTY4IiB5PSIyODciIGZpbGw9IiNmMGY3ZmYiPlY8L3RleHQ+CiAgPGcgZmlsbD0iIzllZDdmZiI+PHBhdGggZD0iTTE2MCA0NDJMMTYwIDQwOSIgc3Ryb2tlPSIjOWVkN2ZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNC4zIi8+PHBhdGggZD0iTTE2MCAzOTRMMTY1LjkzIDQxMSAxNTQuMDcgNDExWiIvPjwvZz4KICA8dGV4dCB4PSIxNzUiIHk9IjQzOSIgZmlsbD0iIzllZDdmZiI+YTwvdGV4dD48ZyBmaWxsPSIjOWVkN2ZmIj48cGF0aCBkPSJNMTc1IDQxM0wxOTQgNDEzIiBzdHJva2U9IiM5ZWQ3ZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48cGF0aCBkPSJNMjAxIDQxM0wxOTIgNDE2LjU5IDE5MiA0MDkuNDFaIi8+PC9nPgo8L3N2Zz4K" width="320" height="454" alt="The spacecraft points down with the wheel tilted. Hx points up, Hy down and left, and Hz right. V points down and a points up." loading="lazy">
+          <span>Fig. 1</span>
+        </button>
+        <button type="button" class="frame" aria-haspopup="dialog" aria-controls="drawing-view" aria-label="Enlarge figure 2">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iNDU0IiB2aWV3Qm94PSIwIDAgMzIwIDQ1NCI+CiAgPHRpdGxlPkFlcm9keW5hbWljIHVubG9hZGluZywgZmlndXJlIDI8L3RpdGxlPgogIDxzdHlsZT4KICAgIC5ib2R5LC53aW5nLC5saW5lLC5zZWEsLmdyaWR7c3Ryb2tlLWxpbmVqb2luOnJvdW5kO3N0cm9rZS1saW5lY2FwOnJvdW5kfQogICAgLmJvZHksLndpbmcsLmxpbmUsLnNlYXtzdHJva2U6I2M1ZDllYjtzdHJva2Utd2lkdGg6Mi44fQogICAgLmJvZHl7ZmlsbDojMTkyYjQwfS53aW5ne2ZpbGw6IzI4M2U1Nn0ubGluZSwuZ3JpZHtmaWxsOm5vbmV9CiAgICAuZ3JpZHtzdHJva2U6IzhiYWVjYTtzdHJva2Utd2lkdGg6Mn0uc2Vhe2ZpbGw6IzFmNDA1OX0KICAgIHRleHR7Zm9udDppdGFsaWMgNjAwIDMwcHggQXJpYWwsc2Fucy1zZXJpZjtzdHJva2U6IzE0MjQzNTtzdHJva2Utd2lkdGg6M3B4O3BhaW50LW9yZGVyOnN0cm9rZSBmaWxsO3N0cm9rZS1saW5lam9pbjpyb3VuZH0KICA8L3N0eWxlPgogIDxwYXRoIGNsYXNzPSJ3aW5nIiBkPSJNMTE0IDQzTDgyIDEySDMwVjE3OEwxMTQgMjYyWk0yMDYgNDNMMjM4IDEySDI5MFYxNzhMMjA2IDI2MloiLz4KICA8cGF0aCBjbGFzcz0iYm9keSIgZD0iTTExNCA0M0gyMDZWMzA5UTIwNiAzMTkgMTk5IDMyNkwxNzQgMzUxUTE2MCAzNjQgMTQ2IDM1MUwxMjEgMzI2UTExNCAzMTkgMTE0IDMwOVoiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzkgMTQ3KSByb3RhdGUoMCkiIHN0cm9rZT0iI2ZmYzA3OCIgc3Ryb2tlLXdpZHRoPSIzIj48cmVjdCB4PSItMTQiIHk9Ii00IiB3aWR0aD0iMjgiIGhlaWdodD0iOCIgcng9IjEiIGZpbGw9IiM1MjNmMzMiLz48cGF0aCBkPSJNMC0xMVYxMSIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzkgMTQ3KSI+PHBhdGggZD0iTS03LTI2Qy0yMi0yMS0xNi04IDAtOFMyMS0yMCAxMC0yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjMDc4IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTUtMjhMMTctMjZMMTEtMThaIiBmaWxsPSIjZmZjMDc4Ii8+PGcgZmlsbD0iI2ZmYzA3OCI+PHBhdGggZD0iTTAgMEwwIC00NCIgc3Ryb2tlPSIjZmZjMDc4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNC4xIi8+PHBhdGggZD0iTTAgLTU3TDUuNjYgLTQyIC01LjY2IC00MloiLz48L2c+PC9nPgogIDx0ZXh0IHg9IjExOSIgeT0iODAiIGZpbGw9IiNmZmMwNzgiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPnc8L3RzcGFuPjwvdGV4dD4KICA8ZyBmaWxsPSIjOTFlZWUxIj48cGF0aCBkPSJNMTYwIDE5OUwxNjAgMTcxIiBzdHJva2U9IiM5MWVlZTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48cGF0aCBkPSJNMTYwIDE2MUwxNjQuODMgMTczIDE1NS4xNyAxNzNaIi8+PC9nPgogIDx0ZXh0IHg9IjE2OCIgeT0iMTYxIiBmaWxsPSIjOTFlZWUxIj5IPHRzcGFuIGR5PSI2IiBmb250LXNpemU9IjIxIj54PC90c3Bhbj48L3RleHQ+CiAgPGcgZmlsbD0iIzkxZWVlMSI+PHBhdGggZD0iTTE2MCAxOTlMMTM0IDIxMS42MyIgc3Ryb2tlPSIjOTFlZWUxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy41Ii8+PHBhdGggZD0iTTEyNSAyMTZMMTMzLjY4IDIwNi40MiAxMzcuOSAyMTUuMVoiLz48L2c+CiAgPHRleHQgeD0iMTA4IiB5PSIyNDMiIGZpbGw9IiM5MWVlZTEiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPnk8L3RzcGFuPjwvdGV4dD4KICA8ZyBmaWxsPSIjOTFlZWUxIj48cGF0aCBkPSJNMTYwIDE5OUwyMDYgMTk5IiBzdHJva2U9IiM5MWVlZTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48cGF0aCBkPSJNMjE3IDE5OUwyMDQgMjAzLjgzIDIwNCAxOTQuMTdaIi8+PC9nPgogIDx0ZXh0IHg9IjIyMiIgeT0iMjE0IiBmaWxsPSIjOTFlZWUxIj5IPHRzcGFuIGR5PSI2IiBmb250LXNpemU9IjIxIj56PC90c3Bhbj48L3RleHQ+CiAgPGcgZmlsbD0iI2Y4ZTI4ZCI+PHBhdGggZD0iTTE2MCAxOTlMMjAyLjgyIDE4Mi4zNSIgc3Ryb2tlPSIjZjhlMjhkIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy42Ii8+PHBhdGggZD0iTTIxNCAxNzhMMjAyLjc1IDE4Ny43IDE5OS4xNSAxNzguNDRaIi8+PC9nPgogIDx0ZXh0IHg9IjIxOCIgeT0iMTY4IiBmaWxsPSIjZjhlMjhkIj5IPHRzcGFuIGR5PSI2IiBmb250LXNpemU9IjIxIj7OozwvdHNwYW4+PC90ZXh0PgogIDxnIGZpbGw9IiNmMGY3ZmYiPjxwYXRoIGQ9Ik0xNjAgMjMzTDE2MCAyNjciIHN0cm9rZT0iI2YwZjdmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNyIvPjxwYXRoIGQ9Ik0xNjAgMjgwTDE1NC44OSAyNjUgMTY1LjExIDI2NVoiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSIyMzMiIHI9IjIuOCIvPjwvZz4KICA8dGV4dCB4PSIxNjgiIHk9IjI4NyIgZmlsbD0iI2YwZjdmZiI+VjwvdGV4dD4KICA8ZyBmaWxsPSIjOWVkN2ZmIj48cGF0aCBkPSJNMTYwIDQ0MkwxNjAgNDA5IiBzdHJva2U9IiM5ZWQ3ZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0LjMiLz48cGF0aCBkPSJNMTYwIDM5NEwxNjUuOTMgNDExIDE1NC4wNyA0MTFaIi8+PC9nPgogIDx0ZXh0IHg9IjE3NSIgeT0iNDM5IiBmaWxsPSIjOWVkN2ZmIj5hPC90ZXh0PjxnIGZpbGw9IiM5ZWQ3ZmYiPjxwYXRoIGQ9Ik0xNzUgNDEzTDE5NCA0MTMiIHN0cm9rZT0iIzllZDdmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGQ9Ik0yMDEgNDEzTDE5MiA0MTYuNTkgMTkyIDQwOS40MVoiLz48L2c+Cjwvc3ZnPgo=" width="320" height="454" alt="Wheel momentum Hw points up. Hx, Hy, Hz and the resultant HΣ share an origin. HΣ points up and right." loading="lazy">
+          <span>Fig. 2</span>
+        </button>
+        <button type="button" class="frame" aria-haspopup="dialog" aria-controls="drawing-view" aria-label="Enlarge figure 3">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NjYiIGhlaWdodD0iMzA0IiB2aWV3Qm94PSIwIDAgNDY2IDMwNCI+CiAgPHRpdGxlPkFlcm9keW5hbWljIHVubG9hZGluZywgZmlndXJlIDM8L3RpdGxlPgogIDxzdHlsZT4KICAgIC5ib2R5LC53aW5nLC5saW5lLC5zZWEsLmdyaWR7c3Ryb2tlLWxpbmVqb2luOnJvdW5kO3N0cm9rZS1saW5lY2FwOnJvdW5kfQogICAgLmJvZHksLndpbmcsLmxpbmUsLnNlYXtzdHJva2U6I2M1ZDllYjtzdHJva2Utd2lkdGg6Mi44fQogICAgLmJvZHl7ZmlsbDojMTkyYjQwfS53aW5ne2ZpbGw6IzI4M2U1Nn0ubGluZSwuZ3JpZHtmaWxsOm5vbmV9CiAgICAuZ3JpZHtzdHJva2U6IzhiYWVjYTtzdHJva2Utd2lkdGg6Mn0uc2Vhe2ZpbGw6IzFmNDA1OX0KICAgIHRleHR7Zm9udDppdGFsaWMgNjAwIDMwcHggQXJpYWwsc2Fucy1zZXJpZjtzdHJva2U6IzE0MjQzNTtzdHJva2Utd2lkdGg6M3B4O3BhaW50LW9yZGVyOnN0cm9rZSBmaWxsO3N0cm9rZS1saW5lam9pbjpyb3VuZH0KICA8L3N0eWxlPgogIDxwYXRoIGNsYXNzPSJ3aW5nIiBkPSJNMTc5IDEwNUwyNjggMTdINDQwVjcwTDQwNSAxMDVaTTE3OSAxOTlMMjY4IDI4N0g0NDBWMjM0TDQwNSAxOTlaIi8+CiAgPHBhdGggY2xhc3M9ImJvZHkiIGQ9Ik00MDUgMTA1SDEzNVExMjQgMTA1IDExNiAxMTJMODYgMTM4UTcyIDE1MiA4NiAxNjZMMTE2IDE5MlExMjQgMTk5IDEzNSAxOTlINDA1WiIvPgogIDxnIGZpbGw9IiM5ZWQ3ZmYiPjxwYXRoIGQ9Ik05IDE1Mkw0MyAxNTIiIHN0cm9rZT0iIzllZDdmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuMyIvPjxwYXRoIGQ9Ik01OCAxNTJMNDEgMTU3LjkzIDQxIDE0Ni4wN1oiLz48L2c+CiAgPHRleHQgeD0iMTIiIHk9IjEzOSIgZmlsbD0iIzllZDdmZiI+YTwvdGV4dD48ZyBmaWxsPSIjOWVkN2ZmIj48cGF0aCBkPSJNMTIgMTEzTDMxIDExMyIgc3Ryb2tlPSIjOWVkN2ZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHBhdGggZD0iTTM4IDExM0wyOSAxMTYuNTkgMjkgMTA5LjQxWiIvPjwvZz4KICA8ZyBmaWxsPSIjZjBmN2ZmIj48cGF0aCBkPSJNMjAyIDE1MkwxNjcgMTUyIiBzdHJva2U9IiNmMGY3ZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjciLz48cGF0aCBkPSJNMTU0IDE1MkwxNjkgMTQ2Ljg5IDE2OSAxNTcuMTFaIi8+PGNpcmNsZSBjeD0iMjAyIiBjeT0iMTUyIiByPSIyLjgiLz48L2c+CiAgPHRleHQgeD0iMTM1IiB5PSIxNDQiIGZpbGw9IiNmMGY3ZmYiPlY8L3RleHQ+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjg1IDExOCkgcm90YXRlKDApIiBzdHJva2U9IiNmZmMwNzgiIHN0cm9rZS13aWR0aD0iMyI+PHJlY3QgeD0iLTE0IiB5PSItNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjNTIzZjMzIi8+PHBhdGggZD0iTTAtMTFWMTEiLz48L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjg1IDExOCkiPjxwYXRoIGQ9Ik0tNy0yNkMtMjItMjEtMTYtOCAwLThTMjEtMjAgMTAtMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzA3OCIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01LTI4TDE3LTI2TDExLTE4WiIgZmlsbD0iI2ZmYzA3OCIvPjxnIGZpbGw9IiNmZmMwNzgiPjxwYXRoIGQ9Ik0wIDBMMCAtNDQiIHN0cm9rZT0iI2ZmYzA3OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuMSIvPjxwYXRoIGQ9Ik0wIC01N0w1LjY2IC00MiAtNS42NiAtNDJaIi8+PC9nPjwvZz4KICA8dGV4dCB4PSIyOTgiIHk9Ijc1IiBmaWxsPSIjZmZjMDc4Ij5IPHRzcGFuIGR5PSI2IiBmb250LXNpemU9IjIxIj53PC90c3Bhbj48L3RleHQ+CiAgPGcgZmlsbD0iI2Y4ZTI4ZCI+PHBhdGggZD0iTTIzOCAxNTJMMjc5LjY0IDEzNy44NiIgc3Ryb2tlPSIjZjhlMjhkIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy45Ii8+PHBhdGggZD0iTTI5MSAxMzRMMjc5LjQ3IDE0My42IDI3Ni4wMSAxMzMuNFoiLz48L2c+CiAgPHRleHQgeD0iMzAwIiB5PSIxMzkiIGZpbGw9IiNmOGUyOGQiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPs6jPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPgo=" width="466" height="304" alt="The nose and V point left, a points right, Hw points up and HΣ points up and right." loading="lazy">
+          <span>Fig. 3</span>
+        </button>
+      </figure>
+      <div class="method-text">
+        <p>Ensintra uses a gimbal-mounted reaction wheel to transfer stored roll momentum to an axis where aerodynamic torque can remove it. This transfer wheel usually has two gimbal axes (Fig. 1).</p>
+        <p>The streamlined satellite has a small frontal area. Its center of mass lies ahead of its center of pressure, so the airflow tends to align the satellite with the direction of flight. This weathervane effect stabilizes both yaw and pitch.</p>
+        <p>With the gimbals unlocked, the controller aligns the stationary transfer wheel’s spin axis with the roll angular momentum vector. It then locks the gimbals and transfers a selected amount of roll momentum H<sub>w</sub> to the wheel (Fig. 2). This restores the primary actuators’ capacity to absorb roll momentum.</p>
+        <p>The controller releases the gimbals. As the satellite maintains its attitude relative to the orbital frame, the wheel’s angular momentum H<sub>w</sub> remains fixed in magnitude and direction in inertial space. In the satellite’s body frame, H<sub>w</sub> rotates while the airflow vector <span class="vector-symbol">a<span>⃗</span></span> stays fixed. After a quarter orbit the angle between them reaches 90°. The controller locks the gimbals again and treats the wheel as an additional actuator. Its momentum now lies in the yaw–pitch plane, perpendicular to the airflow. In this orientation, the aerodynamic restoring torque from the weathervane effect can unload the wheel most efficiently (Fig. 3).</p>
+        <p>Redirecting roll momentum into the yaw–pitch plane lets the satellite unload all three axes aerodynamically, without propellant or movable control surfaces.</p>
+        <p>The wheel can also unload through momentum cancellation. If the combined yaw and pitch momentum (H<sub>Z</sub> and H<sub>Y</sub>) has a component opposite to H<sub>w</sub>, or if either vector points directly against it, the opposing components can cancel some or all of the wheel’s momentum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter screen player-screen" id="vleo-animation" aria-labelledby="vleo-animation-title">
+  <div class="shell">
+      <section class="animation vleo" data-vleo-player aria-labelledby="vleo-animation-title">
+        <header class="player-header">
+          <h3 class="visually-hidden" id="vleo-animation-title">Roll momentum unloading in very low Earth orbit</h3>
+          <div class="branch-picker" role="tablist" aria-label="VLEO momentum unloading animations">
+            <button type="button" role="tab" class="branch" id="vleo-a" data-branch="a" aria-controls="film" aria-selected="true">Aerodynamic unloading</button>
+            <button type="button" role="tab" class="branch" id="vleo-b" data-branch="b" aria-controls="film" aria-selected="false" tabindex="-1">Momentum cancellation</button>
+          </div>
+        </header>
+        <div class="film" role="tabpanel" id="film" aria-labelledby="vleo-a">
+          <div class="viewport"><div class="scene scene-vleo" data-vleo-scene></div></div>
+          <div class="player-timeline">
+            <span data-time>00:00,0</span>
+            <input type="range" min="0" value="0" step="0.1" aria-label="Playback position" disabled>
+            <span data-duration>00:00,0</span>
+          </div>
+          <div class="player-caption">
+            <button type="button" class="play-toggle" data-play disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path class="start-icon" d="M6 3 21 12 6 21Z"/>
+                <path class="pause-icon" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+              </svg>
+              <span>Start</span>
+            </button>
+            <div class="phase" aria-live="polite" aria-atomic="true">
+              <p class="phase-description" data-description></p>
+            </div>
+            <button type="button" class="expand" aria-label="Enter full screen" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+  </div>
+</section>
+
+<section class="chapter screen method" id="gravity" aria-labelledby="gravity-name">
+  <div class="shell">
+    <button class="magnify" type="button" aria-label="Enlarge text and figures" title="Enlarge text and figures" aria-haspopup="dialog" aria-controls="reading">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="6.5"/><path d="M8.5 5.5v6m-3-3h6M13.5 13.5l4.5 4.5"/>
+      </svg>
+    </button>
+    <div class="solution-label">Solution 02</div>
+    <h2 id="gravity-name">Propellant-free yaw unloading using gravity-gradient torque at a torque equilibrium attitude (TEA)</h2>
+    <div class="method-reference">
+      <figure class="frames" aria-label="Gravity-gradient unloading">
+        <button type="button" class="frame" aria-haspopup="dialog" aria-controls="drawing-view" aria-label="Enlarge figure 1">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDYyIiB2aWV3Qm94PSIwIDAgNDAwIDQ2MiI+CiAgPHRpdGxlPkdyYXZpdHktZ3JhZGllbnQgdW5sb2FkaW5nLCBmaWd1cmUgMTwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmJvZHksLndpbmcsLmxpbmUsLnNlYSwuZ3JpZHtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLWxpbmVjYXA6cm91bmR9CiAgICAuYm9keSwud2luZywubGluZSwuc2Vhe3N0cm9rZTojYzVkOWViO3N0cm9rZS13aWR0aDoyLjh9CiAgICAuYm9keXtmaWxsOiMxOTJiNDB9Lndpbmd7ZmlsbDojMjgzZTU2fS5saW5lLC5ncmlke2ZpbGw6bm9uZX0KICAgIC5ncmlke3N0cm9rZTojOGJhZWNhO3N0cm9rZS13aWR0aDoyfS5zZWF7ZmlsbDojMWY0MDU5fQogICAgdGV4dHtmb250Oml0YWxpYyA2MDAgMzBweCBBcmlhbCxzYW5zLXNlcmlmO3N0cm9rZTojMTQyNDM1O3N0cm9rZS13aWR0aDozcHg7cGFpbnQtb3JkZXI6c3Ryb2tlIGZpbGw7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfQogIDwvc3R5bGU+CiAgPHBhdGggY2xhc3M9IndpbmciIGQ9Ik0xMyAyNkgxNThWODBIMTNaTTI0MiAyNkgzODdWODBIMjQyWiIvPgogIDxwYXRoIGNsYXNzPSJncmlkIiBkPSJNNjEgMjZWODBNMTA5IDI2VjgwTTI5MSAyNlY4ME0zMzkgMjZWODAiLz4KICA8cGF0aCBjbGFzcz0ibGluZSIgZD0iTTE1OCA0MkwxNjYgNDhIMTcxTTE1OCA2NEwxNjYgNThIMTcxTTE2NiA0OFY1OE0yNDIgNDJMMjM0IDQ4SDIyOU0yNDIgNjRMMjM0IDU4SDIyOU0yMzQgNDhWNThNMTgzIDEwMVYxMDlNMjE3IDEwMVYxMDlNMTgwIDIwNVYyMjBNMjIwIDIwNVYyMjAiLz4KICA8cmVjdCBjbGFzcz0id2luZyIgeD0iMTcxIiB5PSI1IiB3aWR0aD0iNTgiIGhlaWdodD0iOTYiLz4KICA8cmVjdCBjbGFzcz0iYm9keSIgeD0iMTUzIiB5PSIxMDkiIHdpZHRoPSI5NCIgaGVpZ2h0PSI5NiIvPgogIDxjaXJjbGUgY2xhc3M9ImJvZHkiIGN4PSIyMDAiIGN5PSIyNTgiIHI9IjQzIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc5IDEzNikgcm90YXRlKC00NSkiIHN0cm9rZT0iI2ZmYzA3OCIgc3Ryb2tlLXdpZHRoPSIzIj48cmVjdCB4PSItMTQiIHk9Ii00IiB3aWR0aD0iMjgiIGhlaWdodD0iOCIgcng9IjEiIGZpbGw9IiM1MjNmMzMiLz48cGF0aCBkPSJNMC0xMVYxMSIvPjwvZz4KICA8ZyBmaWxsPSIjOTFlZWUxIj48cGF0aCBkPSJNMjAwIDE2MUwyMjkgMTYxIiBzdHJva2U9IiM5MWVlZTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjYiLz48cGF0aCBkPSJNMjQwIDE2MUwyMjcgMTY1Ljk3IDIyNyAxNTYuMDNaIi8+PC9nPgogIDx0ZXh0IHg9IjIxMSIgeT0iMTQ3IiBmaWxsPSIjOTFlZWUxIj5IPHRzcGFuIGR5PSI2IiBmb250LXNpemU9IjIxIj54PC90c3Bhbj48L3RleHQ+CiAgPGcgZmlsbD0iIzkxZWVlMSI+PHBhdGggZD0iTTIwMCAxNjFMMjI2LjM4IDE3NS42NiIgc3Ryb2tlPSIjOTFlZWUxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy42Ii8+PHBhdGggZD0iTTIzNiAxODFMMjIyLjIzIDE3OS4wMyAyMjcuMDUgMTcwLjM1WiIvPjwvZz4KICA8dGV4dCB4PSIyMTYiIHk9IjIwNCIgZmlsbD0iIzkxZWVlMSI+SDx0c3BhbiBkeT0iNiIgZm9udC1zaXplPSIyMSI+eTwvdHNwYW4+PC90ZXh0PgogIDxnIGZpbGw9IiM5MWVlZTEiPjxwYXRoIGQ9Ik0yMDAgMTYxTDIwMCAyNTAiIHN0cm9rZT0iIzkxZWVlMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuOSIvPjxwYXRoIGQ9Ik0yMDAgMjYyTDE5NC42MiAyNDggMjA1LjM4IDI0OFoiLz48L2c+CiAgPHRleHQgeD0iMjA4IiB5PSIyNjciIGZpbGw9IiM5MWVlZTEiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPno8L3RzcGFuPjwvdGV4dD4KICA8ZyBmaWxsPSIjZjBmN2ZmIj48cGF0aCBkPSJNMjU5IDE0NUwyOTQgMTQ1IiBzdHJva2U9IiNmMGY3ZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjYiLz48cGF0aCBkPSJNMzA3IDE0NUwyOTIgMTQ5Ljk3IDI5MiAxNDAuMDNaIi8+PC9nPgogIDx0ZXh0IHg9IjMxMSIgeT0iMTQzIiBmaWxsPSIjZjBmN2ZmIj5WPC90ZXh0PgogIDxnIGZpbGw9IiM5ZWQ3ZmYiPjxwYXRoIGQ9Ik0yMDAgMzIzTDIwMCAzNTEiIHN0cm9rZT0iIzllZDdmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjAwIDM2NUwxOTQuNDggMzQ5IDIwNS41MiAzNDlaIi8+PC9nPgogIDx0ZXh0IHg9IjIxNiIgeT0iMzY1IiBmaWxsPSIjOWVkN2ZmIj5QPC90ZXh0PjxnIGZpbGw9IiM5ZWQ3ZmYiPjxwYXRoIGQ9Ik0yMTYgMzM5TDIzNSAzMzkiIHN0cm9rZT0iIzllZDdmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGQ9Ik0yNDIgMzM5TDIzMyAzNDIuNTkgMjMzIDMzNS40MVoiLz48L2c+CiAgPHBhdGggY2xhc3M9InNlYSIgZD0iTTI2IDQ0OFEyMDAgMzMyIDM3NCA0NDhDMzUxIDQ0MyAzNDMgNDUyIDMxNyA0NDVTMjY0IDQzNSAyMzkgNDQyUzE5NCA0NTIgMTY3IDQ0NlMxMjggNDM2IDk5IDQ0NVM1NSA0NDMgMjYgNDQ4WiIvPgogIDxwYXRoIGNsYXNzPSJncmlkIiBkPSJNMjAwIDM5MVY0NDhNMTk1IDM5MVExMzQgMzk1IDg1IDQ0OE0xOTkgMzkxUTE2NiAzOTYgMTQ4IDQ0MU0yMDUgMzkxUTI2NiAzOTUgMzE1IDQ0NE0yMDEgMzkxUTIzNCAzOTYgMjUyIDQzOU05NSA0MTFRMjAwIDQwNSAzMDUgNDExIi8+Cjwvc3ZnPgo=" width="400" height="462" alt="Earth is below the tilted wheel. V and Hx point right, P and Hz point down, and Hy points down and right." loading="lazy">
+          <span>Fig. 1</span>
+        </button>
+        <button type="button" class="frame" aria-haspopup="dialog" aria-controls="drawing-view" aria-label="Enlarge figure 2">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDYyIiB2aWV3Qm94PSIwIDAgNDAwIDQ2MiI+CiAgPHRpdGxlPkdyYXZpdHktZ3JhZGllbnQgdW5sb2FkaW5nLCBmaWd1cmUgMjwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmJvZHksLndpbmcsLmxpbmUsLnNlYSwuZ3JpZHtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLWxpbmVjYXA6cm91bmR9CiAgICAuYm9keSwud2luZywubGluZSwuc2Vhe3N0cm9rZTojYzVkOWViO3N0cm9rZS13aWR0aDoyLjh9CiAgICAuYm9keXtmaWxsOiMxOTJiNDB9Lndpbmd7ZmlsbDojMjgzZTU2fS5saW5lLC5ncmlke2ZpbGw6bm9uZX0KICAgIC5ncmlke3N0cm9rZTojOGJhZWNhO3N0cm9rZS13aWR0aDoyfS5zZWF7ZmlsbDojMWY0MDU5fQogICAgdGV4dHtmb250Oml0YWxpYyA2MDAgMzBweCBBcmlhbCxzYW5zLXNlcmlmO3N0cm9rZTojMTQyNDM1O3N0cm9rZS13aWR0aDozcHg7cGFpbnQtb3JkZXI6c3Ryb2tlIGZpbGw7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfQogIDwvc3R5bGU+CiAgPHBhdGggY2xhc3M9IndpbmciIGQ9Ik0xMyAyNkgxNThWODBIMTNaTTI0MiAyNkgzODdWODBIMjQyWiIvPgogIDxwYXRoIGNsYXNzPSJncmlkIiBkPSJNNjEgMjZWODBNMTA5IDI2VjgwTTI5MSAyNlY4ME0zMzkgMjZWODAiLz4KICA8cGF0aCBjbGFzcz0ibGluZSIgZD0iTTE1OCA0MkwxNjYgNDhIMTcxTTE1OCA2NEwxNjYgNThIMTcxTTE2NiA0OFY1OE0yNDIgNDJMMjM0IDQ4SDIyOU0yNDIgNjRMMjM0IDU4SDIyOU0yMzQgNDhWNThNMTgzIDEwMVYxMDlNMjE3IDEwMVYxMDlNMTgwIDIwNVYyMjBNMjIwIDIwNVYyMjAiLz4KICA8cmVjdCBjbGFzcz0id2luZyIgeD0iMTcxIiB5PSI1IiB3aWR0aD0iNTgiIGhlaWdodD0iOTYiLz4KICA8cmVjdCBjbGFzcz0iYm9keSIgeD0iMTUzIiB5PSIxMDkiIHdpZHRoPSI5NCIgaGVpZ2h0PSI5NiIvPgogIDxjaXJjbGUgY2xhc3M9ImJvZHkiIGN4PSIyMDAiIGN5PSIyNTgiIHI9IjQzIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2IDEzNikgcm90YXRlKDApIiBzdHJva2U9IiNmZmMwNzgiIHN0cm9rZS13aWR0aD0iMyI+PHJlY3QgeD0iLTE0IiB5PSItNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjNTIzZjMzIi8+PHBhdGggZD0iTTAtMTFWMTEiLz48L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2IDEzNikiPjxwYXRoIGQ9Ik03IDEwQzIyIDE1IDE2IDI5IDAgMjlTLTIxIDE2LTEwIDExIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmMwNzgiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNLTUgOEwtMTcgMTBMLTExIDE4WiIgZmlsbD0iI2ZmYzA3OCIvPjxnIGZpbGw9IiNmZmMwNzgiPjxwYXRoIGQ9Ik0wIDBMMCA1MCIgc3Ryb2tlPSIjZmZjMDc4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNC4xIi8+PHBhdGggZD0iTTAgNjNMLTUuNjYgNDggNS42NiA0OFoiLz48L2c+PC9nPgogIDx0ZXh0IHg9IjEyOSIgeT0iMjAxIiBmaWxsPSIjZmZjMDc4Ij5IPHRzcGFuIGR5PSI2IiBmb250LXNpemU9IjIxIj53PC90c3Bhbj48L3RleHQ+CiAgPGcgZmlsbD0iIzkxZWVlMSI+PHBhdGggZD0iTTIwMCAxNThMMjMzIDE1OCIgc3Ryb2tlPSIjOTFlZWUxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy42Ii8+PHBhdGggZD0iTTI0MyAxNThMMjMxIDE2Mi45NyAyMzEgMTUzLjAzWiIvPjwvZz4KICA8dGV4dCB4PSIyMTAiIHk9IjE0NCIgZmlsbD0iIzkxZWVlMSI+SDx0c3BhbiBkeT0iNiIgZm9udC1zaXplPSIyMSI+eDwvdHNwYW4+PC90ZXh0PgogIDxnIGZpbGw9IiM5MWVlZTEiPjxwYXRoIGQ9Ik0yMDAgMTU4TDIyNy4xNiAxNzIuMzMiIHN0cm9rZT0iIzkxZWVlMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMzYgMTc3TDIyMy4yIDE3NS41NSAyMjcuNTggMTY3LjI1WiIvPjwvZz4KICA8dGV4dCB4PSIyNDMiIHk9IjE4NiIgZmlsbD0iIzkxZWVlMSI+SDx0c3BhbiBkeT0iNiIgZm9udC1zaXplPSIyMSI+eTwvdHNwYW4+PC90ZXh0PgogIDxnIGZpbGw9IiM5MWVlZTEiPjxwYXRoIGQ9Ik0yMDAgMTU4TDIwMCAxODUiIHN0cm9rZT0iIzkxZWVlMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIvPjxwYXRoIGQ9Ik0yMDAgMTk1TDE5NS4xNyAxODMgMjA0LjgzIDE4M1oiLz48L2c+CiAgPHRleHQgeD0iMTgyIiB5PSIyMjAiIGZpbGw9IiM5MWVlZTEiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPno8L3RzcGFuPjwvdGV4dD4KICA8ZyBmaWxsPSIjZjhlMjhkIj48cGF0aCBkPSJNMjAwIDE1OEwyMjguMyAxOTEuOCIgc3Ryb2tlPSIjZjhlMjhkIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy43Ii8+PHBhdGggZD0iTTIzNiAyMDFMMjIzLjA5IDE5My41NSAyMzAuOTMgMTg2Ljk5WiIvPjwvZz4KICA8dGV4dCB4PSIyNDMiIHk9IjIyMSIgZmlsbD0iI2Y4ZTI4ZCI+SDx0c3BhbiBkeT0iNiIgZm9udC1zaXplPSIyMSI+zqM8L3RzcGFuPjwvdGV4dD4KICA8ZyBmaWxsPSIjZjBmN2ZmIj48cGF0aCBkPSJNMjU5IDE0NUwyOTQgMTQ1IiBzdHJva2U9IiNmMGY3ZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjYiLz48cGF0aCBkPSJNMzA3IDE0NUwyOTIgMTQ5Ljk3IDI5MiAxNDAuMDNaIi8+PC9nPgogIDx0ZXh0IHg9IjMxMSIgeT0iMTQzIiBmaWxsPSIjZjBmN2ZmIj5WPC90ZXh0PgogIDxnIGZpbGw9IiM5ZWQ3ZmYiPjxwYXRoIGQ9Ik0yMDAgMzIzTDIwMCAzNTEiIHN0cm9rZT0iIzllZDdmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjAwIDM2NUwxOTQuNDggMzQ5IDIwNS41MiAzNDlaIi8+PC9nPgogIDx0ZXh0IHg9IjIxNiIgeT0iMzY1IiBmaWxsPSIjOWVkN2ZmIj5QPC90ZXh0PjxnIGZpbGw9IiM5ZWQ3ZmYiPjxwYXRoIGQ9Ik0yMTYgMzM5TDIzNSAzMzkiIHN0cm9rZT0iIzllZDdmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGQ9Ik0yNDIgMzM5TDIzMyAzNDIuNTkgMjMzIDMzNS40MVoiLz48L2c+CiAgPHBhdGggY2xhc3M9InNlYSIgZD0iTTI2IDQ0OFEyMDAgMzMyIDM3NCA0NDhDMzUxIDQ0MyAzNDMgNDUyIDMxNyA0NDVTMjY0IDQzNSAyMzkgNDQyUzE5NCA0NTIgMTY3IDQ0NlMxMjggNDM2IDk5IDQ0NVM1NSA0NDMgMjYgNDQ4WiIvPgogIDxwYXRoIGNsYXNzPSJncmlkIiBkPSJNMjAwIDM5MVY0NDhNMTk1IDM5MVExMzQgMzk1IDg1IDQ0OE0xOTkgMzkxUTE2NiAzOTYgMTQ4IDQ0MU0yMDUgMzkxUTI2NiAzOTUgMzE1IDQ0NE0yMDEgMzkxUTIzNCAzOTYgMjUyIDQzOU05NSA0MTFRMjAwIDQwNSAzMDUgNDExIi8+Cjwvc3ZnPgo=" width="400" height="462" alt="Hw and Hz point down toward Earth. Hx and V point right, Hy and HΣ point down and right, and P points down." loading="lazy">
+          <span>Fig. 2</span>
+        </button>
+        <button type="button" class="frame" aria-haspopup="dialog" aria-controls="drawing-view" aria-label="Enlarge figure 3">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODgiIGhlaWdodD0iNDA0IiB2aWV3Qm94PSIwIDAgNDg4IDQwNCI+CiAgPHRpdGxlPkdyYXZpdHktZ3JhZGllbnQgdW5sb2FkaW5nLCBmaWd1cmUgMzwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmJvZHksLndpbmcsLmxpbmUsLnNlYSwuZ3JpZHtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLWxpbmVjYXA6cm91bmR9CiAgICAuYm9keSwud2luZywubGluZSwuc2Vhe3N0cm9rZTojYzVkOWViO3N0cm9rZS13aWR0aDoyLjh9CiAgICAuYm9keXtmaWxsOiMxOTJiNDB9Lndpbmd7ZmlsbDojMjgzZTU2fS5saW5lLC5ncmlke2ZpbGw6bm9uZX0KICAgIC5ncmlke3N0cm9rZTojOGJhZWNhO3N0cm9rZS13aWR0aDoyfS5zZWF7ZmlsbDojMWY0MDU5fQogICAgdGV4dHtmb250Oml0YWxpYyA2MDAgMzBweCBBcmlhbCxzYW5zLXNlcmlmO3N0cm9rZTojMTQyNDM1O3N0cm9rZS13aWR0aDozcHg7cGFpbnQtb3JkZXI6c3Ryb2tlIGZpbGw7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfQogIDwvc3R5bGU+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE2IDIwMikgcm90YXRlKDkwKSB0cmFuc2xhdGUoLTIwMCAtMTYwKSI+CiAgPHBhdGggY2xhc3M9IndpbmciIGQ9Ik0xMyAyNkgxNThWODBIMTNaTTI0MiAyNkgzODdWODBIMjQyWiIvPgogIDxwYXRoIGNsYXNzPSJncmlkIiBkPSJNNjEgMjZWODBNMTA5IDI2VjgwTTI5MSAyNlY4ME0zMzkgMjZWODAiLz4KICA8cGF0aCBjbGFzcz0ibGluZSIgZD0iTTE1OCA0MkwxNjYgNDhIMTcxTTE1OCA2NEwxNjYgNThIMTcxTTE2NiA0OFY1OE0yNDIgNDJMMjM0IDQ4SDIyOU0yNDIgNjRMMjM0IDU4SDIyOU0yMzQgNDhWNThNMTgzIDEwMVYxMDlNMjE3IDEwMVYxMDlNMTgwIDIwNVYyMjBNMjIwIDIwNVYyMjAiLz4KICA8cmVjdCBjbGFzcz0id2luZyIgeD0iMTcxIiB5PSI1IiB3aWR0aD0iNTgiIGhlaWdodD0iOTYiLz4KICA8cmVjdCBjbGFzcz0iYm9keSIgeD0iMTUzIiB5PSIxMDkiIHdpZHRoPSI5NCIgaGVpZ2h0PSI5NiIvPgogIDxjaXJjbGUgY2xhc3M9ImJvZHkiIGN4PSIyMDAiIGN5PSIyNTgiIHI9IjQzIi8+CiAgPC9nPgogIDxwYXRoIGNsYXNzPSJzZWEiIGQ9Ik0yMiA3OVExMDMgMjI4IDIyIDM3OVExNyAzNTQgMjIgMzMzVDIyIDI4OFQyMiAyMzZUMjMgMTg4VDIyIDE0MFQyMiA3OVoiLz4KICA8cGF0aCBjbGFzcz0iZ3JpZCIgZD0iTTIyIDk2SDMwTTIzIDEyOUg0NE0yMyAxNjVINTVNMjEgMjA2SDYxTTIyIDI0N0g2MU0yNSAyODZINTZNMjAgMzIySDQ2TTIyIDM1OUgzMk0yMiA4MFE1NyAyMjkgMjIgMzc4Ii8+CiAgPGcgZmlsbD0iIzllZDdmZiI+PHBhdGggZD0iTTE1NSAyMDJMMTI0IDIwMiIgc3Ryb2tlPSIjOWVkN2ZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xMTAgMjAyTDEyNiAxOTYuNDggMTI2IDIwNy41MloiLz48L2c+CiAgPHRleHQgeD0iMTExIiB5PSIxODciIGZpbGw9IiM5ZWQ3ZmYiPlA8L3RleHQ+PGcgZmlsbD0iIzllZDdmZiI+PHBhdGggZD0iTTExMSAxNjFMMTMwIDE2MSIgc3Ryb2tlPSIjOWVkN2ZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHBhdGggZD0iTTEzNyAxNjFMMTI4IDE2NC41OSAxMjggMTU3LjQxWiIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDEgMTcxKSByb3RhdGUoMCkiIHN0cm9rZT0iI2ZmYzA3OCIgc3Ryb2tlLXdpZHRoPSIzIj48cmVjdCB4PSItMTQiIHk9Ii00IiB3aWR0aD0iMjgiIGhlaWdodD0iOCIgcng9IjEiIGZpbGw9IiM1MjNmMzMiLz48cGF0aCBkPSJNMC0xMVYxMSIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDEgMTcxKSI+PHBhdGggZD0iTTcgMTBDMjIgMTUgMTYgMjkgMCAyOVMtMjEgMTYtMTAgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzA3OCIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0tNSA4TC0xNyAxMEwtMTEgMThaIiBmaWxsPSIjZmZjMDc4Ii8+PGcgZmlsbD0iI2ZmYzA3OCI+PHBhdGggZD0iTTAgMEwwIDUwIiBzdHJva2U9IiNmZmMwNzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0LjEiLz48cGF0aCBkPSJNMCA2M0wtNS42NiA0OCA1LjY2IDQ4WiIvPjwvZz48L2c+CiAgPHRleHQgeD0iMzMwIiB5PSIyNzQiIGZpbGw9IiNmZmMwNzgiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPnc8L3RzcGFuPjwvdGV4dD4KICA8ZyBmaWxsPSIjZjhlMjhkIj48cGF0aCBkPSJNMjk1IDIwMkwzMTUuNjcgMjMyLjI2IiBzdHJva2U9IiNmOGUyOGQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTMyMyAyNDNMMzA5Ljk4IDIzMy43MiAzMTkuMSAyMjcuNVoiLz48L2c+CiAgPHRleHQgeD0iMjgxIiB5PSIyNzQiIGZpbGw9IiNmOGUyOGQiPkg8dHNwYW4gZHk9IjYiIGZvbnQtc2l6ZT0iMjEiPs6jPC90c3Bhbj48L3RleHQ+CiAgPGcgZmlsbD0iI2YwZjdmZiI+PHBhdGggZD0iTTMyOSAyOTJMMzI5IDMzMCIgc3Ryb2tlPSIjZjBmN2ZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy45Ii8+PHBhdGggZD0iTTMyOSAzNDRMMzIzLjYyIDMyOCAzMzQuMzggMzI4WiIvPjwvZz4KICA8dGV4dCB4PSIzMzkiIHk9IjM1MCIgZmlsbD0iI2YwZjdmZiI+VjwvdGV4dD4KPC9zdmc+Cg==" width="488" height="404" alt="Earth is on the left. P points left, V and Hw point down, and HΣ points down and right." loading="lazy">
+          <span>Fig. 3</span>
+        </button>
+      </figure>
+      <div class="method-text">
+        <p>Ensintra uses a gimbal-mounted reaction wheel to transfer angular momentum from the local vertical to an axis where gravity-gradient torque can unload it (Fig. 1).</p>
+        <p>With the gimbals unlocked, the controller aligns the stationary transfer wheel’s spin axis with the spacecraft’s vertical angular momentum vector. It locks the gimbals and transfers a selected amount of momentum H<sub>w</sub> to the wheel (Fig. 2). This unloads the primary yaw actuators.</p>
+        <p>The controller unlocks the gimbals. As the spacecraft maintains its attitude relative to the orbital frame, the wheel’s angular momentum H<sub>w</sub> remains constant in inertial space. Relative to the spacecraft, H<sub>w</sub> rotates while the gravitational force vector <span class="vector-symbol">P<span>⃗</span></span> stays fixed. The angle between the two vectors increases to 90° after a quarter orbit. The controller then locks the gimbals and treats the wheel as an additional actuator.</p>
+        <p>The wheel’s momentum H<sub>w</sub> now lies in the roll–pitch plane, perpendicular to the gravitational force <span class="vector-symbol">P<span>⃗</span></span>. This geometry allows the TEA method to unload the wheel most efficiently (Fig. 3).</p>
+        <p>Momentum cancellation can also unload the wheel. If the combined roll and pitch momentum (H<sub>X</sub> and H<sub>Y</sub>) has a component opposite to H<sub>w</sub>, or if either vector points directly against it, the opposing components can cancel some or all of the wheel’s momentum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter screen player-screen" id="gravity-animation" aria-labelledby="gravity-animation-title">
+  <div class="shell">
+      <section class="animation" id="gravity-player" aria-labelledby="gravity-animation-title">
+        <header class="player-header">
+          <h3 class="player-title" id="gravity-animation-title">Unloading a space station’s yaw momentum using gravity-gradient torque</h3>
+        </header>
+        <div class="film">
+          <div class="viewport"><div class="scene scene-gravity" data-scene></div></div>
+          <div class="player-timeline">
+            <span data-time>00:00,0</span>
+            <input type="range" min="0" value="0" step="0.1" aria-label="Playback position" disabled>
+            <span data-duration>00:00,0</span>
+          </div>
+          <div class="player-caption">
+            <button type="button" class="play-toggle" data-play disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path class="start-icon" d="M6 3 21 12 6 21Z"/>
+                <path class="pause-icon" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+              </svg>
+              <span>Start</span>
+            </button>
+            <div class="phase" aria-live="polite" aria-atomic="true">
+              <p class="phase-description" data-description></p>
+            </div>
+            <button type="button" class="expand" aria-label="Enter full screen" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+  </div>
+</section>
+
+<section class="chapter screen method" id="solar" aria-labelledby="solar-name">
+  <div class="shell">
+    <button class="magnify" type="button" aria-label="Enlarge text and figures" title="Enlarge text and figures" aria-haspopup="dialog" aria-controls="reading">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="6.5"/><path d="M8.5 5.5v6m-3-3h6M13.5 13.5l4.5 4.5"/>
+      </svg>
+    </button>
+    <div class="solution-label">Solution 03</div>
+    <h2 id="solar-name">Using solar radiation pressure to unload pitch momentum on spacecraft with yaw steering</h2>
+    <div class="method-reference">
+      <div class="method-text">
+        <figure class="solar-figure" aria-label="Solar radiation pressure unloading">
+          <button class="solar-drawing" type="button" aria-haspopup="dialog" aria-controls="drawing-view" aria-label="Enlarge the solar radiation pressure diagram">
+            <img src="../assets/solar-attitude-DrjMOQ_U.svg" width="944" height="740" alt="A cylindrical satellite with two solar arrays. Axes X, Y and Z originate at O. The diagram shows Hx, Hy, Hz, vector R, its projection Rp and component Rα. Arcs show angle α and rotations about Y and Z." loading="lazy">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M7 10H13M10 7V13"/>
+            </svg>
+          </button>
+        </figure>
+        <p>Ensintra transfers pitch momentum to a storage device such as a reaction wheel mounted in a two-axis gimbal. Solar radiation pressure can then unload the wheel. The method applies to spacecraft using yaw steering, including global navigation satellite system (GNSS) satellites in inclined orbits and spacecraft in inclined elliptical orbits such as Molniya and Tundra orbits.</p>
+        <p>With the gimbals unlocked, the controller aligns the stationary wheel’s spin axis with the spacecraft’s pitch angular momentum vector. It locks the gimbals and transfers a selected amount of momentum R to the wheel. This unloads the primary pitch actuators.</p>
+        <p>The controller releases the gimbals. As the spacecraft travels along its inclined circular or elliptical orbit, the solar arrays track the Sun by rotating about the Y axis while the spacecraft turns about the yaw axis Z. During this yaw steering maneuver, the wheel’s momentum vector R remains constant in inertial space. The spacecraft’s roll–yaw plane (XOZ) rotates toward R.</p>
+        <p>When the projection of R onto the roll–yaw plane reaches its maximum, the controller locks the gimbals. The attitude control system now accounts for the wheel’s momentum along the corresponding body axes.</p>
+        <p>The controller adjusts the solar array angles so that solar radiation pressure produces the torque needed to unload the component of momentum in the roll–yaw plane.</p>
+        <p>If the yaw excursion spans at least 90° (an amplitude of at least 45°), R can lie entirely in the roll–yaw plane. At smaller amplitudes, only the projection R<sub>p</sub> lies in this plane. The controller rotates the solar arrays to unload R<sub>p</sub> about the roll and yaw axes. The remaining component R<sub>α</sub> returns to the pitch axis.</p>
+        <p>If the projection of R opposes the stored roll or yaw momentum, the opposing components can cancel some or all of the wheel’s angular momentum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter screen method" id="device" aria-labelledby="device-title">
+  <div class="shell">
+    <button class="magnify" type="button" aria-label="Enlarge text and figures" title="Enlarge text and figures" aria-haspopup="dialog" aria-controls="reading">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="6.5"/><path d="M8.5 5.5v6m-3-3h6M13.5 13.5l4.5 4.5"/>
+      </svg>
+    </button>
+    <h2 id="device-title">The Ensintron redirects momentum for unloading by aerodynamic torque, gravity-gradient torque or solar radiation pressure</h2>
+    <div class="device-layout">
+      <figure><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-465%20-460%20930%20930'%20width='930'%20height='930'%20fill='none'%20stroke='%23d6e5f1'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3ctitle%3eEnsintron%3c/title%3e%3cdefs%3e%3cpattern%20id='hatch'%20width='10'%20height='10'%20patternUnits='userSpaceOnUse'%3e%3cpath%20d='M-1-1L11%2011M-1%209L1%2011M9-1L11%201'%20stroke-width='1.9'/%3e%3c/pattern%3e%3cpath%20id='tip'%20d='M0%200L-20-6-17%200-20%206Z'%20fill='%2386eddd'%20stroke='none'/%3e%3cpath%20id='spoke'%20d='M7.5-61.54V-171.15A29%2029%200%200%201%2042.55-199.51M-7.5-61.54V-171.15A29%2029%200%200%200-42.55-199.51'/%3e%3cg%20id='upper'%3e%3cuse%20href='%23spoke'%20transform='rotate(-45)'/%3e%3cuse%20href='%23spoke'/%3e%3cuse%20href='%23spoke'%20transform='rotate(45)'/%3e%3cpath%20d='M-271.76-35A274%20274%200%200%201%20271.76-35M-200.98-35A204%20204%200%200%201%20200.98-35'/%3e%3c/g%3e%3cpath%20id='arm'%20d='M49-38C62-35%2075-35%2088-35H294V35H88C75%2035%2062%2035%2049%2038M294-10H306.84M294%2010H306.84'/%3e%3cpath%20id='mark'%20d='M-4.5-54.5H4.5M0-59V-50'/%3e%3cg%20id='pair'%3e%3cuse%20href='%23mark'/%3e%3cuse%20href='%23mark'%20transform='rotate(180)'/%3e%3c/g%3e%3c/defs%3e%3cpath%20d='M-63-360H-16V-330H-63ZM16-360H63V-330H16ZM-35%20327H-17V374H-35ZM17%20327H35V374H17Z'%20fill='url(%23hatch)'%20stroke='none'/%3e%3cpath%20d='M-23-369V-405H23V-369M-36-360V-369H36V-360M-30-378V-360M30-378V-360M-66-360H66%20M-16-360V-330M16-360V-330M-9-360V-325M9-360V-325%20M-9%20325V373H9V325M-17%20327V374M17%20327V374'/%3e%3cpath%20d='M-335-23H-371V23H-335M-335-35H-323.1M-335%2035H-323.1M-335-35V35M-329-35V35%20M324.2-22H335V22H324.2'/%3e%3ccircle%20r='325'/%3e%3ccircle%20r='307'/%3e%3cuse%20href='%23upper'/%3e%3cuse%20href='%23upper'%20transform='rotate(180)'/%3e%3cuse%20href='%23arm'/%3e%3cuse%20href='%23arm'%20transform='rotate(180)'/%3e%3ccircle%20r='62'/%3e%3ccircle%20r='47'/%3e%3cg%20stroke-width='1.7'%20stroke='%239fb9d0'%3e%3cpath%20d='M0-437V453M-437%200H437'%20stroke-dasharray='66%209%208%209'%20stroke-linecap='butt'/%3e%3cpath%20d='M-6%200H6M0-6V6'/%3e%3c/g%3e%3cg%20stroke-width='2.5'%3e%3cuse%20href='%23pair'/%3e%3cuse%20href='%23pair'%20transform='rotate(45)'/%3e%3cuse%20href='%23pair'%20transform='rotate(90)'/%3e%3cuse%20href='%23pair'%20transform='rotate(135)'/%3e%3c/g%3e%3cg%20stroke='%2386eddd'%20stroke-width='3.6'%3e%3cpath%20d='M-49-234.95A240%20240%200%200%201%2049-234.95'/%3e%3cuse%20href='%23tip'%20transform='translate(-64%20-231.3)%20rotate(166)'/%3e%3cuse%20href='%23tip'%20transform='translate(64%20-231.3)%20rotate(14)'/%3e%3cpath%20d='M370-26A23.5%2037%200%201%201%20370%2026'/%3e%3cuse%20href='%23tip'%20transform='translate(362%20-12)%20rotate(118)'/%3e%3cuse%20href='%23tip'%20transform='translate(362%2012)%20rotate(-118)'/%3e%3cpath%20d='M-27%20398A37%2025%200%201%200%2027%20398'/%3e%3cuse%20href='%23tip'%20transform='translate(-13%20390)%20rotate(-28)'/%3e%3cuse%20href='%23tip'%20transform='translate(13%20390)%20rotate(-152)'/%3e%3c/g%3e%3c/svg%3e" width="930" height="930" alt="The Ensintron reaction wheel in a two-axis gimbal. Double-headed arrows between the rings indicate the two directions of rotation." loading="lazy"></figure>
+      <div class="device-reader" role="group" aria-label="How the Ensintron works">
+        <div class="device-text" id="device-text" tabindex="0" aria-label="Device description page">
+          <div class="passage" data-break>
+            <p>The Ensintron is a reaction wheel mounted in a gimbal assembly. In the standard two-axis design, the outer gimbal pivots on the spacecraft structure. A single gimbal axis can suffice for roll unloading on a VLEO satellite whose flight plan requires no roll maneuvers.</p>
+            <p>Electric drives position the wheel to receive momentum from the main actuators and later to unload it. Electrically controlled locks hold the gimbals in each position, and angular position sensors track their motion.</p>
+          </div>
+          <div class="passage">
+            <p>Before the transfer, the wheel is stationary. The drives align its spin axis with the angular momentum vector along the axis that is difficult to unload directly. The axis depends on the method.</p>
+            <ul class="expanded">
+            <li>Roll for aerodynamic unloading on a satellite stabilized by the weathervane effect.</li>
+            <li>Yaw for gravity-gradient unloading of large spacecraft using the TEA method.</li>
+            <li>Pitch for unloading by solar radiation pressure on spacecraft using yaw steering in inclined circular or elliptical orbits.</li>
+          </ul>
+          </div>
+          <div class="passage" data-break>
+            <p>The primary actuators can transfer momentum to the wheel almost instantaneously on an orbital timescale. The available electrical power determines how long the transfer takes, independently of the strength of the environmental torque.</p>
+          </div>
+          <div class="passage">
+            <p>Once the gimbals unlock, the wheel’s momentum vector remains fixed in inertial space. The spacecraft rotates relative to it as it follows the orbital frame. The plane of the other two body axes turns toward the wheel’s momentum vector. This is the yaw–pitch plane for aerodynamic unloading, roll–pitch for gravity-gradient unloading and yaw–roll for solar pressure unloading with yaw steering. The angle between the momentum vector and the external force increases.</p>
+          </div>
+          <div class="passage">
+            <p>For aerodynamic and gravity-gradient unloading, the optimal alignment occurs after a quarter orbit. For solar radiation pressure, the timing depends on the yaw steering law. The controller locks the gimbals at the chosen orientation and treats the wheel as an additional actuator on the relevant axes. The external torque then unloads the wheel continuously until it stops.</p>
+          </div>
+          <div class="passage" data-break>
+            <p>Locking or releasing a spinning wheel’s gimbals abruptly changes the momentum coupled to the spacecraft’s control axes. To maintain pointing accuracy, the guidance, navigation and control (GNC) system updates the actuator setpoints at the same instant. During the ensuing transient, momentum components along gyroscopically coupled axes oscillate smoothly at the orbital frequency until the transfer wheel comes to rest.</p>
+          </div>
+          <div class="passage">
+            <p>Drive inductance, actuator inertia and other factors determine how long the transient lasts. If the resulting pointing error could exceed mission limits, the control system can mitigate the mechanical disturbance in several ways.</p>
+          </div>
+          <div class="passage" data-break>
+            <ol class="expanded" start="1"><li><strong>Feedforward control.</strong> The GNC computer knows when the locks will engage or release, the gimbal angles and the momentum stored in the actuators and transfer wheel. Just before the lock command, it adjusts the actuator currents along a precalculated smooth curve (a spline) to compensate for the transient.</li></ol>
+          </div>
+          <div class="passage">
+            <ol class="expanded" start="2"><li><strong>Gradual gimbal locking.</strong> The locks engage or release over a fraction of a second to several seconds. This gives the controller time to compensate as the mechanical coupling changes.</li></ol>
+          </div>
+          <div class="passage">
+            <ol class="expanded" start="3"><li><strong>Filtering and inverse models.</strong> The GNC computer models drive inductance and actuator inertia. It calculates a brief voltage boost at the inverter to overcome inductive resistance, allowing winding current to rise quickly and smoothly without oscillations or excessive delay.</li></ol>
+          </div>
+        </div>
+        <div class="page-controls">
+          <button type="button" data-previous aria-controls="device-text" disabled><span aria-hidden="true">←</span> Previous</button>
+          <span class="page-counter" role="status" aria-live="polite"></span>
+          <button type="button" data-next aria-controls="device-text">Next <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter screen" id="benefits" aria-labelledby="benefits-title"><div class="shell chapter-inner">
+  <h2 id="benefits-title">Benefits of Ensintra’s approach to momentum unloading</h2>
+  <div class="cards four benefit-grid">
+    <div class="benefit">
+      <button type="button" id="benefit-1" aria-expanded="false" aria-controls="explanation-1">Propellant-free</button>
+      <div class="benefit-text" id="explanation-1" role="region" aria-labelledby="benefit-1" inert>
+        <div><div class="benefit-copy">
+          <p>Environmental torques can unload all three axes without magnetic torquers or thrusters. The spacecraft uses no propellant for momentum unloading.</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="benefit">
+      <button type="button" id="benefit-2" aria-expanded="false" aria-controls="explanation-2">Versatile</button>
+      <div class="benefit-text" id="explanation-2" role="region" aria-labelledby="benefit-2" inert>
+        <div><div class="benefit-copy">
+          <p>The same transfer principle works with aerodynamic torque, gravity-gradient torque and solar radiation pressure.</p>
+          <p>Aerodynamic unloading is particularly suited to Earth observation, broadband and communications constellations in very low Earth orbit.</p>
+          <p>Gravity-gradient unloading is particularly suited to very large spacecraft such as space stations.</p>
+          <p>Solar radiation pressure unloading is particularly suited to GNSS constellations in inclined circular and elliptical orbits. The method requires yaw steering, which rules out spacecraft that do not use it, including many geostationary satellites.</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="benefit">
+      <button type="button" id="benefit-3" aria-expanded="false" aria-controls="explanation-3">Compact</button>
+      <div class="benefit-text" id="explanation-3" role="region" aria-labelledby="benefit-3" inert>
+        <div><div class="benefit-copy">
+          <p>The Ensintron combines a reaction wheel and a gimbal assembly in a unit designed to fit within the mass and size envelope of a single attitude control reaction wheel.</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="benefit">
+      <button type="button" id="benefit-4" aria-expanded="false" aria-controls="explanation-4">Efficient</button>
+      <div class="benefit-text" id="explanation-4" role="region" aria-labelledby="benefit-4" inert>
+        <div><div class="benefit-copy">
+          <p>Aligning the transfer wheel’s momentum vector for maximum use of the available environmental torque improves unloading efficiency on axes that are difficult to unload directly.</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="benefit">
+      <button type="button" id="benefit-5" aria-expanded="false" aria-controls="explanation-5">Clean</button>
+      <div class="benefit-text" id="explanation-5" role="region" aria-labelledby="benefit-5" inert>
+        <div><div class="benefit-copy">
+          <p>Unloading without thruster firings eliminates the risk of exhaust from those firings contaminating optics and solar arrays.</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="benefit">
+      <button type="button" id="benefit-6" aria-expanded="false" aria-controls="explanation-6">Safe</button>
+      <div class="benefit-text" id="explanation-6" role="region" aria-labelledby="benefit-6" inert>
+        <div><div class="benefit-copy">
+          <p>The unloading system needs no pressure vessels or hazardous, flammable or toxic propellants.</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="benefit">
+      <button type="button" id="benefit-7" aria-expanded="false" aria-controls="explanation-7">Fast</button>
+      <div class="benefit-text" id="explanation-7" role="region" aria-labelledby="benefit-7" inert>
+        <div><div class="benefit-copy">
+          <p>The transfer wheel takes up momentum from the critical axis almost immediately. Aerodynamic torque, gravity-gradient torque or solar radiation pressure can then unload the wheel continuously at the most effective orientation.</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="benefit">
+      <button type="button" id="benefit-8" aria-expanded="false" aria-controls="explanation-8">Economical</button>
+      <div class="benefit-text" id="explanation-8" role="region" aria-labelledby="benefit-8" inert>
+        <div><div class="benefit-copy">
+          <p>A common unloading system simplifies spacecraft design and can improve reliability while reducing mass and power demand. Eliminating propellant use for unloading can extend operating life and reduce mission costs.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="chapter screen" id="applications" aria-labelledby="applications-title"><div class="shell chapter-inner">
+  <h2 id="applications-title">Applications</h2>
+  <p>One mechanism can unload momentum about all three axes using aerodynamic torque without movable control surfaces, gravity-gradient torque or solar radiation pressure. This simplifies the spacecraft’s momentum management system and can improve reliability.</p>
+  <ul class="cards three application-grid">
+    <li class="card application">
+      <h3>Earth observation and communications in VLEO</h3>
+      <p>Without movable aerodynamic control surfaces, roll unloading avoids the risk of atomic oxygen damaging those mechanisms. Three-axis unloading using the weathervane effect could reduce satellite mass and size and extend the operating life of Earth observation, broadband and communications satellites.</p>
+      <p>With air-breathing electric propulsion for drag compensation, these satellites could operate without carrying propellant for either drag compensation or momentum unloading. Their lifetime would no longer depend on propellant reserves for those functions.</p>
+      <div class="application-links">
+        <a class="text-link" href="#vleo-a">Watch aerodynamic unloading&nbsp;<span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#vleo-b">Watch momentum cancellation&nbsp;<span aria-hidden="true">↗</span></a>
+      </div>
+    </li>
+    <li class="card application">
+      <h3>Space stations</h3>
+      <p>Extending the TEA method to yaw could eliminate the need to deliver tonnes of chemical propellant to a space station for CMG unloading. Ensintra estimates that this could save hundreds of millions of dollars over a station’s operating life.</p>
+      <div class="application-links"><a class="text-link" href="#gravity-animation">Watch the animation <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li class="card application">
+      <h3>Navigation satellites</h3>
+      <p>Using solar radiation pressure to unload pitch momentum can improve reliability and extend the operating life of GNSS satellites. It also offers three advantages for navigation.</p>
+      <ul class="expanded">
+        <li>No contamination of spacecraft surfaces from thruster exhaust during unloading.</li>
+        <li>No navigation signal disturbances from the plasma plumes of electric thrusters during unloading.</li>
+        <li>No microvibrations or orbital perturbations from unloading maneuvers that require thruster firings. Ground teams can predict the orbit more accurately, improving the ephemerides used for positioning and timing.</li>
+      </ul>
+      <div class="application-links"><a class="text-link" href="#solar">View the diagram <span aria-hidden="true">↗</span></a></div>
+    </li>
+  </ul>
+</div></section>
+
+<section class="chapter screen" id="closing" aria-labelledby="patents-title contacts-title">
+  <div class="shell closing-layout">
+    <section id="patents" aria-labelledby="patents-title">
+      <div class="closing-content">
+        <h2 id="patents-title">Patents</h2>
+        <p><a class="text-link" href="https://new.fips.ru/registers-doc-view/fips_servlet?DB=RUPAT&amp;DocNumber=2872557&amp;TypeFile=html" target="_blank" rel="noopener noreferrer">Russian patent No. 2872557, October 26, 2026 <span aria-hidden="true">↗</span></a><br>
+          S. N. Lutsev. “Method for controlling momentum unloading of inertial actuators on an orbiting spacecraft.”<br>
+          IPC B64G 1/28, B64G 1/34, G05D 1/49.</p>
+        <p><a class="text-link" href="https://new.fips.ru/registers-doc-view/fips_servlet?DB=RUPATAP&amp;DocNumber=2026115928&amp;TypeFile=html" target="_blank" rel="noopener noreferrer">Patent application No. 2026115928, May 22, 2026 <span aria-hidden="true">↗</span></a><br>
+          S. N. Lutsev. “Method for propellant-free momentum unloading of spacecraft inertial actuators in orbits with weak external force fields.”<br>
+          The Federal Institute of Industrial Property (FIPS) has approved the application for grant.</p>
+      </div>
+    </section>
+    <section id="contacts" aria-labelledby="contacts-title">
+      <div class="closing-content">
+    <h2 id="contacts-title">Contact</h2>
+    <div class="contacts">
+      <a href="mailto:nsintra@gmail.com" aria-label="Email nsintra@gmail.com" title="nsintra@gmail.com">
+        <svg viewBox="0 0 100 100" aria-hidden="true" fill="none">
+          <rect x="3" y="14" width="94" height="72" rx="12" fill="#86eddd"/>
+          <path d="M9 23 45 52Q50 56 55 52L91 23M9 78 39 48M91 78 61 48" stroke="#102333" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="https://t.me/sergei_lutsev" target="_blank" rel="noopener noreferrer" aria-label="Telegram – @sergei_lutsev" title="Telegram">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#299fda"/>
+          <path fill="white" d="M21 48Q39 40 72 27Q79 24 77 33L70 72Q69 80 62 75L45 63Q41 60 46 56L65 38Q67 35 63 37L37 54Q34 56 29 54L21 52Q16 50 21 48Z"/>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/sergey-lutsev-a1474b36b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn – Sergey Lutsev, founder of Ensintra" title="LinkedIn – Sergey Lutsev">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="4" y="4" width="92" height="92" rx="7" fill="#0a66c2"/>
+          <circle cx="25" cy="26" r="8" fill="white"/>
+          <path fill="white" d="M18 39h14v43H18zm23 0h13v6q4-7 14-7c13 0 16 8 16 20v24H70V60q0-10-7-10c-7 0-8 5-8 11v21H41Z"/>
+        </svg>
+      </a>
+    </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+    </main>
+    <dialog id="reading" aria-labelledby="reading-title">
+      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+      <h2 id="reading-title"></h2>
+      <div class="reading-body"></div>
+    </dialog>
+    <dialog id="drawing-view" aria-labelledby="drawing-title">
+      <header>
+        <h2 id="drawing-title" aria-live="polite"></h2>
+        <div class="drawing-zoom" role="group" aria-label="Diagram zoom" hidden>
+          <button type="button" data-scale="-1" aria-label="Zoom out">−</button>
+          <button type="button" data-scale="0" title="Fit diagram to window" aria-label="Fit diagram to window">100%</button>
+          <button type="button" data-scale="1" aria-label="Zoom in">+</button>
+        </div>
+        <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+      </header>
+      <div class="drawing-stage">
+        <button type="button" aria-label="Previous figure">←</button>
+        <div class="drawing-canvas"></div>
+        <button type="button" aria-label="Next figure">→</button>
+      </div>
+    </dialog>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark"><img src="../assets/___1-DGo6jAr4.png" width="500" height="500" alt=""></span><span>Ensintra</span></a>
+        <nav aria-label="Footer navigation"><a href="#top">Back to top ↑</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>
