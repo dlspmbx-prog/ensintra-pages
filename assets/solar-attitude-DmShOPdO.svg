@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="27 198 944 740" width="944" height="740">
+  <title>Разгрузка солнечным давлением</title>
+  <desc>Оси X, Y, Z проходят через точку O. Показаны моменты H по трём осям, вектор R, его проекция Rп, составляющая Rα, угол α и направления поворота панелей и корпуса.</desc>
+  <defs>
+    <linearGradient id="shell">
+      <stop stop-color="#203449"/>
+      <stop offset=".34" stop-color="#293f55"/>
+      <stop offset="1" stop-color="#182b40"/>
+    </linearGradient>
+    <g id="panel" stroke-linejoin="round">
+      <rect x="104" y="-72" width="306" height="144" fill="#24445f" stroke="#c5d9eb" stroke-width="3.3"/>
+      <path d="M206-72V72M308-72V72" stroke="#91b2ce" stroke-width="2.8"/>
+      <path d="M104 0H410" stroke="#91b2ce" stroke-width="2.4"/>
+    </g>
+    <marker id="axis" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path d="M0 0L17 6 0 12 3 6Z" fill="#b9ddff"/>
+    </marker>
+    <marker id="moment" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0L17 6 0 12Z" fill="#86eddd"/>
+    </marker>
+    <marker id="vector" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="13" refX="10" refY="6.5" orient="auto">
+      <path d="M0 0L18 6.5 0 13Z" fill="#ffe088"/>
+    </marker>
+    <marker id="arc" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="10" refX="7" refY="5" orient="auto-start-reverse">
+      <path d="M0 0L13 5 0 10Z" fill="#ffb878"/>
+    </marker>
+    <style>
+      path, ellipse { stroke-linejoin:round; stroke-linecap:round }
+      text { font:italic 600 34px Arial,sans-serif; stroke:#142436; stroke-width:4px; paint-order:stroke fill; stroke-linejoin:round }
+      tspan { font-size:24px }
+      .axis { stroke:#b9ddff; stroke-width:2.8; marker-end:url(#axis) }
+      .moment { stroke:#86eddd; stroke-width:4.5; marker-end:url(#moment) }
+      .vector { stroke:#ffe088; stroke-width:4.5; marker-end:url(#vector) }
+      .turn { stroke:#ffb878; stroke-width:3.5; marker-end:url(#arc) }
+    </style>
+  </defs>
+
+  <!-- The far panel is partly concealed by the bus. -->
+  <g fill="none">
+    <use href="#panel" transform="translate(474 468) rotate(196.5)"/>
+    <g stroke="#c5d9eb" stroke-width="3.4">
+      <path fill="#263b51" d="M301 718Q322 690 358 666H588Q620 686 645 718A172 110 0 0 1 301 718Z"/>
+      <path fill="url(#shell)" d="M350 296V637A123 81 0 0 0 596 637V296Z"/>
+      <ellipse cx="473" cy="296" rx="123" ry="80" fill="#30485f"/>
+    </g>
+    <g transform="translate(474 468) rotate(16.5)">
+      <use href="#panel"/>
+      <g stroke="#c5d9eb" stroke-width="3" fill="#203349">
+        <path d="M77 0L101-46V-36L84 0 101 36V46Z"/>
+        <path d="M101-71H107V71H101Z"/>
+        <ellipse cx="64" rx="9" ry="13"/>
+        <path d="M65-4H82V4H65Q60 0 65-4Z"/>
+      </g>
+    </g>
+
+    <!-- Projected axes through O and angular momentum components. -->
+    <g class="axis">
+      <path d="M474 468L816 340"/>
+      <path d="M474 468L921 600.5"/>
+      <path d="M474 468V905"/>
+    </g>
+    <g class="turn">
+      <path d="M918 578C892 532 862 655 911 616"/>
+      <path d="M458 839C400 889 548 889 490 839" marker-start="url(#arc)"/>
+    </g>
+    <g class="moment">
+      <path d="M474 468L535 445"/>
+      <path d="M474 468V544"/>
+      <path d="M619 511L649 520"/>
+    </g>
+    <!-- R and its projection, with the construction and angle from the sketch. -->
+    <g stroke="#d5e2f1" stroke-width="2.4">
+      <path d="M361 479L370 497 396 494"/>
+      <path d="M387 477L410 521" stroke-dasharray="9 4"/>
+      <path d="M424 473L461 486 510 479"/>
+    </g>
+    <path class="vector" d="M474 468L338 481.3"/>
+    <path class="vector" d="M474 468L393 476"/>
+    <path class="vector" d="M474 468L415 517"/>
+    <path stroke="#ffe088" stroke-width="4.5" d="M474 468L528 484"/>
+    <path class="vector" d="M562 494L606 507"/>
+    <path class="turn" marker-start="url(#arc)" d="M442 502Q480 524 512 485"/>
+    <path stroke="#ffb878" stroke-width="2.4" d="M484 506L501 542H536"/>
+    <circle cx="474" cy="468" r="5.5" fill="#f5f9ff" stroke="#132537" stroke-width="2"/>
+  </g>
+  <g fill="#b9ddff">
+    <text x="830" y="349">X</text>
+    <text x="932" y="619">Y</text>
+    <text x="487" y="919">Z</text>
+    <text x="442" y="457" fill="#f3f8ff">O</text>
+  </g>
+  <g fill="#86eddd">
+    <text x="516" y="428">H<tspan dy="7">x</tspan></text>
+    <text x="657" y="507">H<tspan dy="7">y</tspan></text>
+    <text x="483" y="579">H<tspan dy="7">z</tspan></text>
+  </g>
+  <g fill="#ffe088">
+    <text x="303" y="470">R</text>
+    <text x="382" y="459">R<tspan dy="7">п</tspan></text>
+    <text x="378" y="557">R<tspan dy="7">α</tspan></text>
+    <text x="604" y="490">R</text>
+  </g>
+  <text x="505" y="534" fill="#ffb878">α</text>
+</svg>
